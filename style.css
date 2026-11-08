@@ -1,0 +1,726 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/* ==========================================
+   ЦЕНТРАЛИЗОВАННЫЕ НАСТРОЙКИ И ПЕРЕМЕННЫЕ (:root)
+   Меняйте цвета здесь, и они обновлятся по всему сайту!
+   ========================================== */
+.hero-title-gradient {
+    background: linear-gradient(270deg, var(--text-white), var(--accent-yellow), var(--text-white));
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 6s ease infinite;
+}
+
+/* Описываем движение градиента */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+:root {
+    /* Основные цвета палитры */
+    --bg-dark: #280071;           /* Глубокий сапфировый фон */
+    --accent-blue: #4B9CD3;       /* Васильковый (Cornflower Blue) */
+    --accent-yellow: #FFD700;     /* Яркий желтый акцент */
+    
+    /* Текстовые цвета */
+    --text-white: #FFFFFF;
+    --text-muted: #C4B9E0;        /* Светло-фиолетовый для приглушенного текста */
+    
+    /* Служебные элементы */
+    --border-color: rgba(75, 156, 211, 0.3);
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-hover-border: var(--accent-yellow);
+    
+    /* Радиусы и тени */
+    --radius-lg: 20px;
+    --radius-md: 12px;
+    --shadow-main: 0 4px 20px rgba(75, 156, 211, 0.4);
+}
+
+/* ==========================================
+   СБРОС И БАЗОВЫЕ НАСТРОЙКИ
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: -apple-system, BlinkMacSystemFont, "Montserrat", Roboto, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ==========================================
+   ОБЩИЕ КЛАССЫ И КОМПОНЕНТЫ
+   ========================================== */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.container-small {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 96px 0;
+    position: relative;
+}
+
+.border-top {
+    border-top: 1px solid var(--border-color);
+}
+
+.bg-muted {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.text-lime {
+    color: var(--accent-yellow);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 60px auto;
+}
+
+.section-header h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    color: var(--text-muted);
+}
+
+/* Кнопки */
+.btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--bg-dark) 100%);
+    color: var(--text-white);
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-main);
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 25px rgb(0, 128, 255);
+}
+
+.btn-secondary {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--accent-yellow);
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(255, 215, 0, 0.1);
+    border-color: var(--accent-yellow);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* ==========================================
+   ШАПКА (HEADER)
+   ========================================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: rgba(40, 0, 113, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--accent-blue), var(--bg-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-yellow);
+    box-shadow: 0 4px 15px rgba(75, 156, 211, 0.4);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.nav-links a:hover {
+    color: var(--accent-yellow);
+}
+
+/* ==========================================
+   СЕКЦИЯ HERO (Главный экран)
+   ========================================== */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px 60px 20px;
+    overflow: hidden;
+}
+
+#hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(75, 156, 211, 0.4) 0%, rgba(40, 0, 113, 0) 100%);
+    filter: blur(120px);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.hero-glow-secondary {
+    position: absolute;
+    bottom: 10%;
+    right: 10%;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, rgba(40, 0, 113, 0) 100%);
+    filter: blur(100px);
+    pointer-events: none;
+}
+
+.hero-container {
+    position: relative;
+    max-width: 800px;
+    text-align: center;
+    z-index: 10;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    background: rgba(255, 215, 0, 0.1);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-yellow);
+    margin-bottom: 24px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+
+
+.hero-description {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* ==========================================
+   СЕТКА И КАРТОЧКИ
+   ========================================== */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    width: 100%;
+}
+
+.feature-card {
+    padding: 32px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    transition: border-color 0.3s ease;
+}
+
+.feature-card:hover {
+    border-color: var(--card-hover-border);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 24px;
+}
+
+.icon-purple { background: rgba(75, 156, 211, 0.2); border: 1px solid rgba(75, 156, 211, 0.4); color: var(--accent-yellow); }
+.icon-blue   { background: rgba(75, 156, 211, 0.2); border: 1px solid rgba(75, 156, 211, 0.4); color: var(--accent-blue); }
+.icon-lime   { background: rgba(255, 215, 0, 0.2); border: 1px solid rgba(255, 215, 0, 0.4); color: var(--accent-yellow); }
+
+.feature-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+.feature-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+/* Карточки каверов */
+.cover-card {
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cover-card:hover {
+    border-color: var(--card-hover-border);
+}
+
+.cover-image {
+    height: 160px;
+    border-radius: 14px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.bg-gradient-1 { background: linear-gradient(135deg, rgba(75,156,211,0.4) 0%, rgba(40,0,113,0.8) 100%); }
+.bg-gradient-2 { background: linear-gradient(135deg, rgba(40,0,113,0.8) 0%, rgba(75,156,211,0.4) 100%); }
+.bg-gradient-3 { background: linear-gradient(135deg, rgba(75,156,211,0.4) 0%, rgba(255,215,0,0.25) 100%); }
+
+.bg-icon {
+    font-size: 3.5rem;
+    color: rgba(255, 255, 255, 0.1);
+    position: absolute;
+}
+
+.play-btn {
+    position: relative;
+    z-index: 2;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--accent-blue), var(--bg-dark));
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(75, 156, 211, 0.5);
+    transition: transform 0.2s ease;
+}
+
+.play-btn:hover {
+    transform: scale(1.1);
+}
+
+.cover-card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.cover-card .author { font-size: 0.8rem; color: var(--accent-yellow); margin-bottom: 16px; }
+
+/* Динамическая шкала прогресса аудио */
+.progress-bar-1, 
+.progress-bar-2, 
+.progress-bar-3 {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-yellow));
+    border-radius: 4px;
+    transition: width 0.1s linear;
+}
+
+
+/* ==========================================
+   ПОДВАЛ (FOOTER)
+   ========================================== */
+.footer {
+    padding: 32px 0;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.admin-link:hover {
+    color: var(--accent-yellow);
+}
+
+/* ==========================================
+   МОДАЛЬНОЕ ОКНО
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+}
+
+.modal-card {
+    background: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.modal-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 215, 0, 0.15);
+    border: 1px solid var(--accent-yellow);
+    color: var(--accent-yellow);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+}
+
+.modal-card h3 { font-size: 1.5rem; margin-bottom: 8px; }
+.modal-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
+
+.hidden { display: none !important; }
+.opacity-0 { opacity: 0; }
+.scale-95 { transform: scale(0.95); }
+
+/* ==========================================
+   АДАПТИВНОСТЬ (MOBILE / TABLET)
+   ========================================== */
+@media (max-width: 992px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-title { font-size: 2.5rem; }
+    .hero-buttons { flex-direction: column; }
+    .header-btn { padding: 10px 18px; font-size: 0.85rem; }
+}
+/* ==========================================
+   СЕКЦИЯ СЕЗОНОВ
+   ========================================== */
+.seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    width: 100%;
+}
+
+.season-card {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.season-card:hover {
+    border-color: var(--card-hover-border);
+    transform: translateY(-4px);
+}
+
+.season-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.season-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.season-card:hover .season-image {
+    transform: scale(1.05);
+}
+
+/* Кнопка снизу справа внутри картинки */
+.season-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--accent-blue), var(--bg-dark));
+    color: var(--text-white);
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 2;
+}
+
+.season-btn:hover {
+    background: var(--accent-yellow);
+    color: var(--bg-dark);
+    transform: scale(1.1);
+}
+
+/* ==========================================
+   МОДАЛЬНОЕ ОКНО СЕЗОНА
+   ========================================== */
+.season-modal-card {
+    position: relative;
+    text-align: left;
+    max-width: 480px;
+}
+
+.season-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.season-modal-close:hover {
+    color: var(--accent-yellow);
+}
+
+.season-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 50px;
+    background: rgba(75, 156, 211, 0.2);
+    border: 1px solid var(--accent-blue);
+    color: var(--accent-blue);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Выделение победителя */
+.winner-box {
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(40, 0, 113, 0.4) 100%);
+    border: 1px solid var(--accent-yellow);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.15);
+}
+
+.winner-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent-yellow);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.winner-name {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--text-white);
+}
+
+/* Список участников */
+.participants-section h4 {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+.participants-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.participants-list li {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--text-white);
+}
+
+/* Адаптив под мобильные устройства */
+@media (max-width: 1024px) {
+    .seasons-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .seasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Эффект при наведении на участников */
+.participants-list li {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--text-white);
+    transition: all 0.2s ease; /* Плавный переход */
+}
+
+/* Ховер-эффект */
+.participants-list li:hover {
+    background: rgba(75, 156, 211, 0.2);       /* Легкая васильковая подсветка */
+    border-color: var(--accent-blue);          /* Цвет рамки меняется на васильковый */
+    transform: translateY(-2px);               /* Небольшой подъем вверх */
+    box-shadow: 0 4px 12px rgba(75, 156, 211, 0.2);
+}
+/* ==========================================
+   ЭФФЕКТ САЛЮТА ДЛЯ ПОБЕДИТЕЛЯ
+   ========================================== */
+.winner-box {
+    position: relative;
+    overflow: hidden; /* Чтобы салют не вылетал за границы блока */
+}
+
+/* Контейнер для частиц салюта */
+.fireworks-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* Одна частица салюта (искра) */
+.firework-particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+/* Анимация взрыва во все стороны */
+@keyframes explode {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0.2);
+        opacity: 0;
+    }
+}
+
+.firework-animate {
+    animation: explode 0.8s ease-out forwards;
+}
